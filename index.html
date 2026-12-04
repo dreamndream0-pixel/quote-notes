@@ -308,6 +308,98 @@ editor.addEventListener('close',() => {
   drag = null;
   editor.classList.remove('selecting-photo');
 });
+// Estimate the paper brightness from a coarse copy, so shadows vary less than ink.
+function normalizePaper(input,padding) {
+  const {width,height} = input;
+  const normalized = document.createElement('canvas');
+  normalized.width = width;
+  normalized.height = height;
+  const ctx = normalized.getContext('2d');
+  const coarse = document.createElement('canvas');
+  coarse.width = Math.max(1,Math.round(width/80));
+  coarse.height = Math.max(1,Math.round(height/80));
+  ctx.drawImage(input,0,0);
+  const image = ctx.getImageData(0,0,width,height);
+  const coarseCtx = coarse.getContext('2d');
+  const paperMap = coarseCtx.createImageData(coarse.width,coarse.height);
+  const histogram = new Uint32Array(256);
+  for(let row=0;row<coarse.height;row++) {
+    for(let column=0;column<coarse.width;column++) {
+      histogram.fill(0);
+      let count = 0;
+      const right = Math.min(width-padding,Math.floor((column+1)*width/coarse.width));
+      const bottom = Math.min(height-padding,Math.floor((row+1)*height/coarse.height));
+      for(let y=Math.max(padding,Math.floor(row*height/coarse.height));y<bottom;y+=3) {
+        for(let x=Math.max(padding,Math.floor(column*width/coarse.width));x<right;x+=3) {
+          const i = (y*width+x)*4;
+          histogram[(image.data[i]*2+image.data[i+1]*5+image.data[i+2])>>3]++;
+          count++;
+        }
+      }
+      let paper = 255, lightPixels = histogram[paper];
+      while(paper>0 && lightPixels<count*.25) lightPixels += histogram[--paper];
+      const i = (row*coarse.width+column)*4;
+      paperMap.data[i] = paperMap.data[i+1] = paperMap.data[i+2] = paper;
+      paperMap.data[i+3] = 255;
+    }
+  }
+  coarseCtx.putImageData(paperMap,0,0);
+  ctx.drawImage(coarse,0,0,width,height);
+  const background = ctx.getImageData(0,0,width,height).data;
+  for(let i=0;i<image.data.length;i+=4) {
+    const luma = (image.data[i]*2+image.data[i+1]*5+image.data[i+2])/8;
+    const paper = (background[i]*2+background[i+1]*5+background[i+2])/8;
+    const value = 255-Math.max(0,paper-luma-5)*2.4;
+    image.data[i] = image.data[i+1] = image.data[i+2] = value;
+  }
+  ctx.putImageData(image,0,0);
+  return normalized;
+}
+function straightenText(input) {
+  const sample = document.createElement('canvas');
+  const scale = Math.min(1,480/Math.max(input.width,input.height));
+  sample.width = Math.max(1,Math.round(input.width*scale));
+  sample.height = Math.max(1,Math.round(input.height*scale));
+  const ctx = sample.getContext('2d');
+  ctx.drawImage(input,0,0,sample.width,sample.height);
+  const pixels = ctx.getImageData(0,0,sample.width,sample.height).data;
+  const ink = [];
+  // Exclude the outer edge, where book borders can dominate the angle estimate.
+  const inset = Math.round(Math.min(sample.width,sample.height)*.05);
+  for(let y=inset;y<sample.height-inset;y++) {
+    for(let x=inset;x<sample.width-inset;x++) {
+      if(pixels[(y*sample.width+x)*4]<175) ink.push([x-sample.width/2,y]);
+    }
+  }
+  if(ink.length<40) return input;
+  const offset = Math.ceil(sample.width*.18)+2;
+  const rows = new Uint32Array(sample.height+2*offset);
+  const score = degrees => {
+    const slope = Math.tan(degrees*Math.PI/180);
+    rows.fill(0);
+    for(const [x,y] of ink) rows[Math.round(y-x*slope)+offset]++;
+    return rows.reduce((sum,count) => sum+count*count,0);
+  };
+  const baseline = score(0);
+  let angle = 0, best = baseline;
+  for(let candidate=-18;candidate<=18;candidate++) {
+    const value = score(candidate);
+    if(value>best) { best = value; angle = candidate; }
+  }
+  if(!angle || best<baseline*1.07) return input;
+  const radians = angle*Math.PI/180;
+  const sin = Math.abs(Math.sin(radians)), cos = Math.cos(radians);
+  const output = document.createElement('canvas');
+  output.width = Math.ceil(input.width*cos+input.height*sin);
+  output.height = Math.ceil(input.height*cos+input.width*sin);
+  const out = output.getContext('2d');
+  out.fillStyle = '#fff';
+  out.fillRect(0,0,output.width,output.height);
+  out.translate(output.width/2,output.height/2);
+  out.rotate(-radians);
+  out.drawImage(input,-input.width/2,-input.height/2);
+  return output;
+}
 recognize.onclick = async () => {
   if(!crop || !photoImage || drag || recognize.disabled) return;
   recognize.disabled = true;
@@ -335,12 +427,19 @@ recognize.onclick = async () => {
       if(current() && info.status==='recognizing text') status.textContent = '辨識中 '+Math.round(info.progress*100)+'%';
     }});
     await worker.setParameters({tessedit_pageseg_mode:'6'});
-    const {data} = await worker.recognize(input);
+    const corrected = straightenText(normalizePaper(input,padding));
+    let {data} = await worker.recognize(corrected);
+    if(current() && (!data.text.trim() || data.confidence<72)) {
+      const original = await worker.recognize(input);
+      if(original.data.confidence>data.confidence && original.data.text.trim()) data = original.data;
+    }
     if(!current()) return;
     const detected = data.text.trim().replace(/(?<=\p{Script=Han}) +(?=\p{Script=Han})/gu,'');
     const quote = byId('quote');
     if(detected) quote.value = [quote.value.trim(),detected].filter(Boolean).join('\n');
-    status.textContent = detected ? '辨識完成，請校對後儲存。' : '找不到文字，請重拍或調整選取範圍。';
+    status.textContent = !detected ? '找不到文字，請重拍或調整選取範圍。'
+      : data.confidence<65 ? '辨識結果可能有錯字，請先校對再儲存。'
+      : '辨識完成，請校對後儲存。';
   } catch {
     if(current()) status.textContent = '辨識失敗，請檢查網路後重試。';
   } finally {
