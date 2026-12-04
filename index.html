@@ -5,7 +5,7 @@
 <title>拾句｜語錄便利貼</title>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#302820;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(22px,5vw,66px)}header,.tools,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font:clamp(52px,10vw,100px)/1.12 'LXGW WenKai TC',serif}header p{color:#6e5c4d;margin-top:8px}.tools{margin:36px 0 20px}input,textarea,button{font:inherit;color:inherit}button,input,textarea{border:1px solid #c9b9a6;border-radius:9px;padding:10px 14px;background:#fffaf2}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.primary{background:#704632;color:white;border-color:#704632}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.note,.sheet{background:var(--paper,#ffedac);box-shadow:0 8px 18px #563b2324}.note{position:relative;min-height:195px;text-align:left;display:block;border:0;border-radius:2px;padding:35px 24px 22px}.note::before{content:'';position:absolute;width:65px;height:19px;background:#cda87a63;top:-7px;left:calc(50% - 32px);transform:rotate(-4deg)}.hand{font:clamp(22px,4vw,32px)/1.65 'LXGW WenKai TC',KaiTi,serif;white-space:pre-wrap;overflow-wrap:anywhere}.note .hand{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}small{display:block;margin-top:12px;color:#554438;overflow-wrap:anywhere}dialog{width:min(94vw,590px);max-height:92dvh;border:0;border-radius:12px;padding:20px;background:#faf5eb;color:inherit}dialog::backdrop{background:#2f241bb0}.book{position:relative;perspective:900px;margin:16px 0;touch-action:pan-y}.sheet{min-height:270px;padding:26px;display:grid;align-content:center;transform-style:preserve-3d;overflow-wrap:anywhere}.turn{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;pointer-events:none;background-image:linear-gradient(90deg,#0002,transparent 24%,#0001);will-change:transform}.turn.back{transform-origin:right center}form{display:grid;gap:10px}label{display:grid;gap:5px}textarea{min-height:115px;resize:vertical}canvas{display:block;max-width:100%;height:auto;touch-action:none}canvas[hidden]{display:none}#preview{object-fit:contain;cursor:crosshair;user-select:none;-webkit-touch-callout:none}#cropHelp{font-size:14px;color:#554438}.photo{display:flex;gap:8px;flex-wrap:wrap}#status{font-size:14px;min-height:1em}#count{color:#6e5c4d}
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#302820;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(22px,5vw,66px)}header,.tools,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font:clamp(52px,10vw,100px)/1.12 'LXGW WenKai TC',serif}header p{color:#6e5c4d;margin-top:8px}.tools{margin:36px 0 20px}input,textarea,button{font:inherit;color:inherit}button,input,textarea{border:1px solid #c9b9a6;border-radius:9px;padding:10px 14px;background:#fffaf2}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.primary{background:#704632;color:white;border-color:#704632}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.note,.sheet{background:var(--paper,#ffedac);box-shadow:0 8px 18px #563b2324}.note{position:relative;min-height:195px;text-align:left;display:block;border:0;border-radius:2px;padding:35px 24px 22px}.note::before{content:'';position:absolute;width:65px;height:19px;background:#cda87a63;top:-7px;left:calc(50% - 32px);transform:rotate(-4deg)}.hand{font:clamp(22px,4vw,32px)/1.65 'LXGW WenKai TC',KaiTi,serif;white-space:pre-wrap;overflow-wrap:anywhere}.note .hand{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}small{display:block;margin-top:12px;color:#554438;overflow-wrap:anywhere}dialog{width:min(94vw,590px);max-height:92dvh;border:0;border-radius:12px;padding:20px;background:#faf5eb;color:inherit}dialog::backdrop{background:#2f241bb0}.book{position:relative;perspective:900px;margin:16px 0;touch-action:pan-y}.sheet{min-height:270px;padding:26px;display:grid;align-content:center;transform-style:preserve-3d;overflow-wrap:anywhere}.turn{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;pointer-events:none;background-image:linear-gradient(90deg,#0002,transparent 24%,#0001);will-change:transform}.turn.back{transform-origin:right center}form{display:grid;gap:10px}label{display:grid;gap:5px}textarea{min-height:115px;resize:vertical}canvas{display:block;max-width:100%;height:auto;touch-action:none}canvas[hidden]{display:none}#editor{overscroll-behavior:contain;scrollbar-gutter:stable}#editor.selecting-photo{overflow:hidden}#preview{object-fit:contain;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#cropHelp{font-size:14px;color:#554438}.photo{display:flex;gap:8px;flex-wrap:wrap}#status{font-size:14px;min-height:1em}#count{color:#6e5c4d}
 </style>
 <main>
 <header><div><h1>拾句</h1><p>把想留下的句子，貼在這裡。</p></div><button class="primary" id="add">＋ 新增語錄</button></header>
@@ -21,7 +21,7 @@
 <div class="actions"><h2 id="editorTitle">新增語錄</h2><button type="button" id="cancel">取消</button></div>
 <div class="photo"><button type="button" id="take">拍照</button><button type="button" id="pick">選相片</button><button type="button" id="recognize" hidden disabled>辨識框選文字</button></div>
 <input id="camera" type="file" hidden accept="image/*" capture="environment"><input id="photo" type="file" hidden accept="image/*">
-<p id="cropHelp" hidden>用手指從段落的一角拖到對角。放開後可重畫，再按「辨識框選文字」。</p>
+<p id="cropHelp" hidden>用手指從段落的一角拖到對角。放開後可重畫，再按「辨識框選文字」。要捲動表單時，請在相片外滑動。</p>
 <canvas id="preview" aria-label="拖曳框選要辨識的段落" hidden></canvas><p id="status" role="status"></p>
 <label>語錄<textarea id="quote" required></textarea></label>
 <label>作者<input id="author"></label><label>出處<input id="source"></label>
@@ -245,37 +245,69 @@ function point(event) {
     y:Math.max(0,Math.min(canvas.height,(event.clientY-rect.top)*canvas.height/rect.height))
   };
 }
-canvas.onpointerdown = event => {
-  if(!event.isPrimary || event.button!==0 || !photoImage || drag || (crop && recognize.disabled)) return;
-  drag = {id:event.pointerId,start:point(event),previous:crop};
+function startSelection(id,position) {
+  if(!photoImage || drag || (crop && recognize.disabled)) return false;
+  drag = {id,start:point(position),previous:crop};
+  editor.classList.add('selecting-photo');
   crop = null;
   recognize.disabled = true;
   status.textContent = '';
-  canvas.setPointerCapture(event.pointerId);
   drawCrop();
-};
-function updateCrop(event) {
-  const {x,y} = point(event);
+  return true;
+}
+function updateCrop(position) {
+  const {x,y} = point(position);
   const start = drag.start;
   crop = {x:Math.min(x,start.x),y:Math.min(y,start.y),w:Math.abs(x-start.x),h:Math.abs(y-start.y)};
   drawCrop();
 }
-canvas.onpointermove = event => {
-  if(drag?.id===event.pointerId) updateCrop(event);
-};
-function finishSelection(event,commit) {
-  if(drag?.id!==event.pointerId) return;
-  if(commit) updateCrop(event);
+function finishSelection(position) {
+  if(position) updateCrop(position);
   const rect = canvas.getBoundingClientRect();
   const largeEnough = crop && crop.w*rect.width/canvas.width>=8 && crop.h*rect.height/canvas.height>=8;
-  if(!commit || !largeEnough) crop = drag.previous;
+  if(!position || !largeEnough) crop = drag.previous;
   drag = null;
+  editor.classList.remove('selecting-photo');
   recognize.disabled = !crop;
   status.textContent = crop ? '已框選段落，可開始辨識。' : '請拖曳框出要辨識的段落。';
   drawCrop();
 }
-canvas.onpointerup = event => finishSelection(event,true);
-canvas.onpointercancel = canvas.onlostpointercapture = event => finishSelection(event,false);
+canvas.onpointerdown = event => {
+  if(event.pointerType==='touch' || !event.isPrimary || event.button!==0) return;
+  if(startSelection(event.pointerId,event)) canvas.setPointerCapture(event.pointerId);
+};
+canvas.onpointermove = event => {
+  if(event.pointerType!=='touch' && drag?.id===event.pointerId) updateCrop(event);
+};
+canvas.onpointerup = event => {
+  if(event.pointerType!=='touch' && drag?.id===event.pointerId) finishSelection(event);
+};
+canvas.onpointercancel = canvas.onlostpointercapture = event => {
+  if(event.pointerType!=='touch' && drag?.id===event.pointerId) finishSelection();
+};
+// Cancel Safari's native scrolling at touchstart, before it can claim the gesture.
+canvas.addEventListener('touchstart',event => {
+  if(event.cancelable) event.preventDefault();
+  const touch = event.changedTouches[0];
+  if(event.touches.length===1 && touch) startSelection(touch.identifier,touch);
+},{passive:false});
+canvas.addEventListener('touchmove',event => {
+  if(event.cancelable) event.preventDefault();
+  const touch = Array.from(event.changedTouches).find(item => item.identifier===drag?.id);
+  if(touch) updateCrop(touch);
+},{passive:false});
+function endTouch(event) {
+  const touch = Array.from(event.changedTouches).find(item => item.identifier===drag?.id);
+  if(!touch) return;
+  if(event.cancelable) event.preventDefault();
+  finishSelection(event.type==='touchend' ? touch : null);
+}
+canvas.addEventListener('touchend',endTouch,{passive:false});
+canvas.addEventListener('touchcancel',endTouch,{passive:false});
+editor.addEventListener('close',() => {
+  drag = null;
+  editor.classList.remove('selecting-photo');
+});
 recognize.onclick = async () => {
   if(!crop || !photoImage || drag || recognize.disabled) return;
   recognize.disabled = true;
