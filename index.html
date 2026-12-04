@@ -5,7 +5,7 @@
 <title>拾句｜語錄便利貼</title>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#302820;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(22px,5vw,66px)}header,.tools,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font:clamp(52px,10vw,100px)/1.12 'LXGW WenKai TC',serif}header p{color:#6e5c4d;margin-top:8px}.tools{margin:36px 0 20px}input,textarea,button{font:inherit;color:inherit}button,input,textarea{border:1px solid #c9b9a6;border-radius:9px;padding:10px 14px;background:#fffaf2}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.primary{background:#704632;color:white;border-color:#704632}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.note,.sheet{background:var(--paper,#ffedac);box-shadow:0 8px 18px #563b2324}.note{position:relative;min-height:195px;text-align:left;display:block;border:0;border-radius:2px;padding:35px 24px 22px}.note::before{content:'';position:absolute;width:65px;height:19px;background:#cda87a63;top:-7px;left:calc(50% - 32px);transform:rotate(-4deg)}.hand{font:clamp(22px,4vw,32px)/1.65 'LXGW WenKai TC',KaiTi,serif;white-space:pre-wrap;overflow-wrap:anywhere}.note .hand{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}small{display:block;margin-top:12px;color:#554438;overflow-wrap:anywhere}dialog{width:min(94vw,590px);max-height:92dvh;border:0;border-radius:12px;padding:20px;background:#faf5eb;color:inherit}dialog::backdrop{background:#2f241bb0}.book{position:relative;perspective:900px;margin:16px 0;touch-action:pan-y}.sheet{min-height:270px;padding:26px;display:grid;align-content:center;transform-style:preserve-3d;overflow-wrap:anywhere}.turn{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;pointer-events:none;background-image:linear-gradient(90deg,#0002,transparent 24%,#0001);will-change:transform}.turn.back{transform-origin:right center}form{display:grid;gap:10px}label{display:grid;gap:5px}textarea{min-height:115px;resize:vertical}canvas{display:block;max-width:100%;height:auto;touch-action:none}canvas[hidden]{display:none}#editor{overscroll-behavior:contain;scrollbar-gutter:stable}#editor.selecting-photo{overflow:hidden}#preview{object-fit:contain;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#cropHelp{font-size:14px;color:#554438}.photo{display:flex;gap:8px;flex-wrap:wrap}#status{font-size:14px;min-height:1em}#count{color:#6e5c4d}
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#302820;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(22px,5vw,66px)}header,.tools,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font:clamp(52px,10vw,100px)/1.12 'LXGW WenKai TC',serif}header p{color:#6e5c4d;margin-top:8px}.tools{margin:36px 0 20px}input,textarea,button,select{font:inherit;color:inherit}button,input,textarea,select{border:1px solid #c9b9a6;border-radius:9px;padding:10px 14px;background:#fffaf2}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.primary{background:#704632;color:white;border-color:#704632}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.note,.sheet{background:var(--paper,#ffedac);box-shadow:0 8px 18px #563b2324}.note{position:relative;min-height:195px;text-align:left;display:block;border:0;border-radius:2px;padding:35px 24px 22px}.note::before{content:'';position:absolute;width:65px;height:19px;background:#cda87a63;top:-7px;left:calc(50% - 32px);transform:rotate(-4deg)}.hand{font:clamp(22px,4vw,32px)/1.65 'LXGW WenKai TC',KaiTi,serif;white-space:pre-wrap;overflow-wrap:anywhere}.note .hand{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}small{display:block;margin-top:12px;color:#554438;overflow-wrap:anywhere}dialog{width:min(94vw,590px);max-height:92dvh;border:0;border-radius:12px;padding:20px;background:#faf5eb;color:inherit}dialog::backdrop{background:#2f241bb0}.book{position:relative;perspective:900px;margin:16px 0;touch-action:pan-y}.sheet{min-height:270px;padding:26px;display:grid;align-content:center;transform-style:preserve-3d;overflow-wrap:anywhere}.turn{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;pointer-events:none;background-image:linear-gradient(90deg,#0002,transparent 24%,#0001);will-change:transform}.turn.back{transform-origin:right center}form{display:grid;gap:10px}label{display:grid;gap:5px}textarea{min-height:115px;resize:vertical}canvas{display:block;max-width:100%;height:auto;touch-action:none}canvas[hidden]{display:none}#editor{overscroll-behavior:contain;scrollbar-gutter:stable}#editor.selecting-photo{overflow:hidden}#preview{object-fit:contain;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#cropHelp{font-size:14px;color:#554438}.photo{display:flex;gap:8px;flex-wrap:wrap}#status{font-size:14px;min-height:1em}#count{color:#6e5c4d}
 </style>
 <main>
 <header><div><h1>拾句</h1><p>把想留下的句子，貼在這裡。</p></div><button class="primary" id="add">＋ 新增語錄</button></header>
@@ -19,7 +19,7 @@
 </dialog>
 <dialog id="editor"><form id="form">
 <div class="actions"><h2 id="editorTitle">新增語錄</h2><button type="button" id="cancel">取消</button></div>
-<div class="photo"><button type="button" id="take">拍照</button><button type="button" id="pick">選相片</button><button type="button" id="recognize" hidden disabled>辨識框選文字</button></div>
+<div class="photo"><button type="button" id="take">拍照</button><button type="button" id="pick">選相片</button><button type="button" id="recognize" hidden disabled>辨識框選文字</button><select id="layout" aria-label="文字排版方向" hidden><option value="auto">排版：自動</option><option value="h">橫排</option><option value="v">直排</option></select></div>
 <input id="camera" type="file" hidden accept="image/*" capture="environment"><input id="photo" type="file" hidden accept="image/*">
 <p id="cropHelp" hidden>用手指從段落的一角拖到對角。放開後可重畫，再按「辨識框選文字」。要捲動表單時，請在相片外滑動。</p>
 <canvas id="preview" aria-label="拖曳框選要辨識的段落" hidden></canvas><p id="status" role="status"></p>
@@ -215,10 +215,12 @@ function openEditor(n) {
   editorSession++;
   byId('editorTitle').textContent = n ? '編輯語錄' : '新增語錄';
   fields.forEach(key => { byId(key).value = n?.[key] || ''; });
-  canvas.hidden = recognize.hidden = cropHelp.hidden = true;
+  canvas.hidden = recognize.hidden = cropHelp.hidden = byId('layout').hidden = true;
+  byId('layout').value = 'auto';
   recognize.disabled = true;
   status.textContent = '';
   crop = drag = photoImage = null;
+  horizontalMode = 'chinese';
   editor.showModal();
 }
 byId('add').onclick = () => openEditor(null);
@@ -260,7 +262,7 @@ for (const id of ['camera','photo']) byId(id).onchange = async event => {
   event.target.value='';
   if(!file) return;
   const job = ++photoJob, session = editorSession;
-  recognize.hidden = canvas.hidden = cropHelp.hidden = true;
+  recognize.hidden = canvas.hidden = cropHelp.hidden = byId('layout').hidden = true;
   recognize.disabled = true;
   crop = drag = photoImage = null;
   status.textContent = '讀取相片中…';
@@ -275,8 +277,10 @@ for (const id of ['camera','photo']) byId(id).onchange = async event => {
     canvas.width = Math.max(1,Math.round(image.naturalWidth*scale));
     canvas.height = Math.max(1,Math.round(image.naturalHeight*scale));
     drawCrop();
-    canvas.hidden = recognize.hidden = cropHelp.hidden = false;
+    canvas.hidden = recognize.hidden = cropHelp.hidden = byId('layout').hidden = false;
     status.textContent = '';
+    // Load the engine while the paragraph is being selected.
+    if(!engine) loadEngine(horizontalMode).catch(() => {});
   } catch {
     if(job===photoJob && session===editorSession) status.textContent = '無法讀取相片，請改用 JPG 或 PNG。';
   } finally { URL.revokeObjectURL(url); }
@@ -348,6 +352,7 @@ function endTouch(event) {
 canvas.addEventListener('touchend',endTouch,{passive:false});
 canvas.addEventListener('touchcancel',endTouch,{passive:false});
 editor.addEventListener('close',() => {
+  releaseEngine();
   drag = null;
   editor.classList.remove('selecting-photo');
 });
@@ -398,62 +403,162 @@ function normalizePaper(input,padding) {
   ctx.putImageData(image,0,0);
   return normalized;
 }
-function straightenText(input) {
+// Find the text direction, tilt and character size from how sharply the ink
+// lines up into rows (horizontal text) or columns (vertical text).
+function analyzeLayout(input,forced) {
   const sample = document.createElement('canvas');
   const scale = Math.min(1,480/Math.max(input.width,input.height));
-  sample.width = Math.max(1,Math.round(input.width*scale));
-  sample.height = Math.max(1,Math.round(input.height*scale));
+  const width = sample.width = Math.max(1,Math.round(input.width*scale));
+  const height = sample.height = Math.max(1,Math.round(input.height*scale));
   const ctx = sample.getContext('2d');
-  ctx.drawImage(input,0,0,sample.width,sample.height);
-  const pixels = ctx.getImageData(0,0,sample.width,sample.height).data;
+  ctx.drawImage(input,0,0,width,height);
+  const pixels = ctx.getImageData(0,0,width,height).data;
   const ink = [];
-  // Exclude the outer edge, where book borders can dominate the angle estimate.
-  const inset = Math.round(Math.min(sample.width,sample.height)*.05);
-  for(let y=inset;y<sample.height-inset;y++) {
-    for(let x=inset;x<sample.width-inset;x++) {
-      if(pixels[(y*sample.width+x)*4]<175) ink.push([x-sample.width/2,y]);
+  // Exclude the outer edge, where book borders can dominate the estimate.
+  const inset = Math.round(Math.min(width,height)*.05);
+  for(let y=inset;y<height-inset;y++) {
+    for(let x=inset;x<width-inset;x++) {
+      if(pixels[(y*width+x)*4]<175) ink.push(x,y);
     }
   }
-  if(ink.length<40) return input;
-  const offset = Math.ceil(sample.width*.18)+2;
-  const rows = new Uint32Array(sample.height+2*offset);
-  const score = degrees => {
+  if(ink.length<80) return null;
+  const offset = Math.ceil(Math.max(width,height)*.18)+2;
+  const bins = new Uint32Array(Math.max(width,height)+2*offset);
+  const profile = (vertical,degrees) => {
     const slope = Math.tan(degrees*Math.PI/180);
-    rows.fill(0);
-    for(const [x,y] of ink) rows[Math.round(y-x*slope)+offset]++;
-    return rows.reduce((sum,count) => sum+count*count,0);
+    bins.fill(0);
+    for(let i=0;i<ink.length;i+=2) {
+      bins[Math.round(vertical ? ink[i]-(ink[i+1]-height/2)*slope : ink[i+1]-(ink[i]-width/2)*slope)+offset]++;
+    }
+    let sum = 0;
+    for(const count of bins) sum += count*count;
+    // 1 means ink spread evenly; text lines separated by gaps score higher.
+    return sum*(vertical?width:height)/(ink.length/2)**2;
   };
-  const baseline = score(0);
-  let angle = 0, best = baseline;
-  for(let candidate=-18;candidate<=18;candidate++) {
-    const value = score(candidate);
-    if(value>best) { best = value; angle = candidate; }
+  const measure = vertical => {
+    const result = {vertical,angle:0,score:profile(vertical,0)};
+    const baseline = result.score;
+    const search = (from,to,step) => {
+      for(let candidate=from;candidate<=to;candidate+=step) {
+        const score = profile(vertical,candidate);
+        if(score>result.score) { result.score = score; result.angle = candidate; }
+      }
+    };
+    search(-18,18,1);
+    if(result.score<baseline*1.07) { result.angle = 0; result.score = baseline; }
+    else { const coarse = result.angle; search(coarse-.75,coarse+.75,.25); }
+    return result;
+  };
+  let layout;
+  if(forced) layout = measure(forced==='v');
+  else {
+    const rows = measure(false), columns = measure(true);
+    layout = columns.score>rows.score ? columns : rows;
   }
-  if(!angle || best<baseline*1.07) return input;
-  const radians = angle*Math.PI/180;
+  // The thickness of a typical line of ink is the character size.
+  profile(layout.vertical,layout.angle);
+  const threshold = bins.reduce((a,b) => Math.max(a,b),0)*.25;
+  const runs = [];
+  let run = 0;
+  for(const count of bins) {
+    if(count>threshold) run++;
+    else { if(run>2) runs.push(run); run = 0; }
+  }
+  runs.sort((a,b) => a-b);
+  // Sparse lines break into thin fragments, so take a thick run rather than the median.
+  layout.size = runs.length ? runs[Math.floor(runs.length*.8)]/scale : 0;
+  return layout;
+}
+// Rotate the text upright and resize it to the character size the engine reads best.
+function prepareText(input,layout) {
+  if(!layout) return input;
+  const scale = layout.size ? Math.max(.35,Math.min(2.5,36/layout.size,3200/Math.max(input.width,input.height))) : 1;
+  if(!layout.angle && Math.abs(scale-1)<.12) return input;
+  const radians = (layout.vertical?1:-1)*layout.angle*Math.PI/180;
   const sin = Math.abs(Math.sin(radians)), cos = Math.cos(radians);
   const output = document.createElement('canvas');
-  output.width = Math.ceil(input.width*cos+input.height*sin);
-  output.height = Math.ceil(input.height*cos+input.width*sin);
+  output.width = Math.ceil((input.width*cos+input.height*sin)*scale);
+  output.height = Math.ceil((input.height*cos+input.width*sin)*scale);
   const out = output.getContext('2d');
   out.fillStyle = '#fff';
   out.fillRect(0,0,output.width,output.height);
+  out.imageSmoothingQuality = 'high';
   out.translate(output.width/2,output.height/2);
-  out.rotate(-radians);
+  out.rotate(radians);
+  out.scale(scale,scale);
   out.drawImage(input,-input.width/2,-input.height/2);
   return output;
+}
+const cjk = '\\p{Script=Han}\\u3000-\\u303f\\uff00-\\uffef';
+const fullWidth = {',':'，',':':'：',';':'；','?':'？','!':'！','(':'（',')':'）'};
+// Book lines are joined back into paragraphs, with Chinese punctuation restored.
+function tidyText(text) {
+  const lines = text.split('\n').map(line => line.trim()
+    .replace(new RegExp('(['+cjk+']) +(?=['+cjk+'])','gu'),'$1')
+    .replace(new RegExp('(['+cjk+']) *([,:;?!()])','gu'),(all,before,mark) => before+fullWidth[mark])
+    .replace(new RegExp('([,:;?!(]) *(?=['+cjk+'])','gu'),(all,mark) => fullWidth[mark])
+    .replace(new RegExp('(['+cjk+']) +(?=['+cjk+'])','gu'),'$1')
+  ).filter(Boolean);
+  const length = line => [...line].reduce((sum,char) => sum+(char.charCodeAt(0)<256?.5:1),0);
+  const longest = Math.max(0,...lines.map(length));
+  // A line that stops short of the margin ends a paragraph or a verse.
+  const short = line => length(line)<longest*.85;
+  // Prose ends its paragraphs with punctuation; short lines without it are verse, which keeps its line breaks.
+  const verse = lines.slice(0,-1).some(line => short(line) && !/[。！？…」』”.!?]$/.test(line));
+  const wide = new RegExp('['+cjk+']','u');
+  let result = '';
+  lines.forEach((line,i) => {
+    if(i) result += verse || short(lines[i-1]) ? '\n' : wide.test(result.at(-1)) || wide.test(line[0]) ? '' : ' ';
+    result += line;
+  });
+  // An opening 「 is often misread as a stray symbol; restore it when its closing 」 has no partner.
+  if(result.split('」').length>result.split('「').length) {
+    result = result.replace(new RegExp('(^|[。，：；！？\\n])[{\\[|!！] ?(?=\\p{Script=Han})','u'),'$1「');
+  }
+  return result;
+}
+// One engine is kept ready while the editor is open, so only the first
+// recognition pays for loading it.
+let engine, engineMode, onProgress, horizontalMode;
+// Chinese alone is fastest; the English model is added only for text that turns out to be mostly English.
+const engineModes = {
+  chinese:{languages:['chi_tra'],segmentation:'6'},
+  english:{languages:['chi_tra','eng'],segmentation:'6'},
+  vertical:{languages:['chi_tra_vert'],segmentation:'5'}
+};
+function loadEngine(mode) {
+  const previous = engine;
+  const {languages,segmentation} = engineModes[mode];
+  engineMode = mode;
+  const next = engine = (async () => {
+    // Switching languages inside a running engine is unreliable, so replace the engine instead.
+    try { await (await previous)?.terminate(); } catch {}
+    const worker = await Tesseract.createWorker(languages,1,{logger:info => onProgress?.(info)});
+    await worker.setParameters({tessedit_pageseg_mode:segmentation});
+    return worker;
+  })();
+  next.catch(() => { if(engine===next) engine = engineMode = null; });
+  return next;
+}
+function getEngine(mode) {
+  return engine && engineMode===mode ? engine : loadEngine(mode);
+}
+function releaseEngine() {
+  const current = engine;
+  engine = engineMode = null;
+  current?.then(worker => worker.terminate()).catch(() => {});
 }
 recognize.onclick = async () => {
   if(!crop || !photoImage || drag || recognize.disabled) return;
   recognize.disabled = true;
   const job = photoJob, session = editorSession;
   const current = () => job===photoJob && session===editorSession && editor.open;
-  status.textContent = '載入辨識引擎中…';
+  status.textContent = '準備辨識中…';
   const image = photoImage;
   const ratioX = image.naturalWidth/canvas.width, ratioY = image.naturalHeight/canvas.height;
   const {x,y,w,h} = crop;
   const width = w*ratioX, height = h*ratioY;
-  const scale = Math.min(2,2400/Math.max(width,height));
+  const scale = Math.min(1,2400/Math.max(width,height));
   const input = document.createElement('canvas');
   const padding = 16;
   const outputWidth = Math.max(1,Math.round(width*scale));
@@ -464,30 +569,42 @@ recognize.onclick = async () => {
   ctx.fillStyle = '#fff';
   ctx.fillRect(0,0,input.width,input.height);
   ctx.drawImage(image,x*ratioX,y*ratioY,width,height,padding,padding,outputWidth,outputHeight);
-  let worker;
   try {
-    worker = await Tesseract.createWorker(['chi_tra','eng'],1,{logger:info => {
-      if(current() && info.status==='recognizing text') status.textContent = '辨識中 '+Math.round(info.progress*100)+'%';
-    }});
-    await worker.setParameters({tessedit_pageseg_mode:'6'});
-    const corrected = straightenText(normalizePaper(input,padding));
-    let {data} = await worker.recognize(corrected);
-    if(current() && (!data.text.trim() || data.confidence<72)) {
-      const original = await worker.recognize(input);
-      if(original.data.confidence>data.confidence && original.data.text.trim()) data = original.data;
+    const normalized = normalizePaper(input,padding);
+    const choice = byId('layout').value;
+    const layout = analyzeLayout(normalized,choice==='auto'?null:choice);
+    const vertical = layout ? layout.vertical : choice==='v';
+    onProgress = info => {
+      if(!current()) return;
+      status.textContent = info.status==='recognizing text' ? '辨識中 '+Math.round(info.progress*100)+'%' : '載入辨識引擎中…';
+    };
+    const read = async source => {
+      const worker = await getEngine(vertical ? 'vertical' : horizontalMode);
+      return current() ? (await worker.recognize(prepareText(source,layout))).data : null;
+    };
+    let data = await read(normalized);
+    if(!data) return;
+    const letters = data.text.match(/[a-z]/gi)?.length ?? 0;
+    if(!vertical && horizontalMode==='chinese' && letters>=12 && letters>data.text.replace(/\s/g,'').length*.5) {
+      horizontalMode = 'english';
+      data = await read(normalized);
+      if(!data) return;
     }
-    if(!current()) return;
-    const detected = data.text.trim().replace(/(?<=\p{Script=Han}) +(?=\p{Script=Han})/gu,'');
+    if(!data.text.trim() || data.confidence<55) {
+      const original = await read(input);
+      if(!original) return;
+      if(original.confidence>data.confidence && original.text.trim()) data = original;
+    }
+    const detected = tidyText(data.text);
     const quote = byId('quote');
     if(detected) quote.value = [quote.value.trim(),detected].filter(Boolean).join('\n');
     status.textContent = !detected ? '找不到文字，請重拍或調整選取範圍。'
       : data.confidence<65 ? '辨識結果可能有錯字，請先校對再儲存。'
-      : '辨識完成，請校對後儲存。';
+      : '辨識完成（'+(vertical?'直排':'橫排')+'），請校對後儲存。';
   } catch {
     if(current()) status.textContent = '辨識失敗，請檢查網路後重試。';
   } finally {
     if(current()) recognize.disabled = false;
-    if(worker) await worker.terminate();
   }
 };
 render();
