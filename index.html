@@ -9,11 +9,11 @@
 </style>
 <main>
 <header><div><h1>拾句</h1><p>把想留下的句子，貼在這裡。</p></div><button class="primary" id="add">＋ 新增語錄</button></header>
-<div class="tools"><input id="search" type="search" placeholder="找句子、作者或標籤" aria-label="搜尋語錄"><button id="stars" aria-pressed="false">☆ 只看星號</button><button id="backup">匯出備份</button><span id="count"></span></div>
+<div class="tools"><input id="search" type="search" placeholder="找句子、作者或標籤" aria-label="搜尋語錄"><button id="stars" aria-pressed="false">☆ 只看星號</button><button id="backup">匯出備份</button><button id="restore">匯入備份</button><input id="restoreFile" type="file" hidden accept="application/json,.json"><span id="count"></span></div>
 <section class="grid" aria-label="語錄便利貼牆"></section>
 </main>
 <dialog id="reader">
-<div class="actions"><button id="closeReader">關閉</button><button id="favorite"></button><button id="edit">編輯</button></div>
+<div class="actions"><button id="closeReader">關閉</button><button id="favorite"></button><button id="edit">編輯</button><button id="remove">刪除</button></div>
 <div class="book" id="book"><article class="sheet" id="sheet"></article></div>
 <div class="actions"><button id="prev">← 上一頁</button><span id="page" aria-live="polite"></span><button id="next">下一頁 →</button></div>
 </dialog>
@@ -38,7 +38,10 @@ const colors = ['#ffedac','#dfeaf1','#eae0f5','#f9ded1'];
 const samples = ['慢一點，也是在前進。','把今天過成自己喜歡的樣子。','有些答案，走著走著就會遇見。'].map((quote,id) => ({id:'sample-'+id,quote,tags:'給自己',color:id}));
 const storageKey = 'quote-notes-v1';
 let notes = samples;
-try { notes = JSON.parse(localStorage.getItem(storageKey)) ?? samples; } catch {}
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(stored)) notes = stored.filter(n => n && typeof n.quote==='string');
+} catch {}
 let visible = [], pages = [], index = 0, starred = false, editing = null, turning = false, gesture = null;
 function save() { localStorage.setItem(storageKey, JSON.stringify(notes)); }
 function content(target,n,detail=false) {
@@ -150,6 +153,18 @@ byId('favorite').onclick = () => {
   render();
   showPage();
 };
+byId('remove').onclick = () => {
+  if(turning) return;
+  const n = pages[index];
+  if(!confirm('確定要刪除這則語錄嗎？刪除後無法復原。')) return;
+  notes = notes.filter(item => item!==n);
+  pages.splice(index,1);
+  save();
+  render();
+  if(!pages.length) { reader.close(); return; }
+  index = Math.min(index,pages.length-1);
+  showPage();
+};
 byId('search').oninput = render;
 byId('stars').onclick = event => {
   starred = !starred;
@@ -163,6 +178,34 @@ byId('backup').onclick = () => {
   link.download='拾句-語錄.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+byId('restore').onclick = () => byId('restoreFile').click();
+byId('restoreFile').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value='';
+  if(!file) return;
+  let imported;
+  try { imported = JSON.parse(await file.text()); } catch {}
+  if(!Array.isArray(imported)) { alert('這不是拾句的備份檔。'); return; }
+  const known = new Set(notes.flatMap(n => [n.id,'text:'+n.quote]));
+  const added = [];
+  for (const item of imported) {
+    if(!item || typeof item.quote!=='string' || !item.quote.trim()) continue;
+    const hasId = typeof item.id==='string' && item.id;
+    const id = hasId ? item.id : crypto.randomUUID();
+    // Entries without an id are matched by text, so importing the same file twice adds nothing.
+    const text = 'text:'+item.quote.trim();
+    if(known.has(id) || (!hasId && known.has(text))) continue;
+    known.add(id).add(text);
+    const n = {id, color:Number.isInteger(item.color) && item.color>=0 && item.color<colors.length ? item.color : (notes.length+added.length)%colors.length, star:!!item.star};
+    fields.forEach(key => { n[key] = typeof item[key]==='string' ? item[key].trim() : ''; });
+    added.push(n);
+  }
+  if(!added.length) { alert('備份裡沒有新的語錄可以匯入。'); return; }
+  notes = [...notes,...added];
+  save();
+  render();
+  alert('已匯入 '+added.length+' 則語錄。');
 };
 const canvas = byId('preview'), status = byId('status'), recognize = byId('recognize');
 const cropHelp = byId('cropHelp');
