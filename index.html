@@ -5,7 +5,7 @@
 <title>拾句｜語錄便利貼</title>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#302820;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(22px,5vw,66px)}header,.tools,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font:clamp(52px,10vw,100px)/1.12 'LXGW WenKai TC',serif}header p{color:#6e5c4d;margin-top:8px}.tools{margin:36px 0 20px}input,textarea,button{font:inherit;color:inherit}button,input,textarea{border:1px solid #c9b9a6;border-radius:9px;padding:10px 14px;background:#fffaf2}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.primary{background:#704632;color:white;border-color:#704632}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.note,.sheet{background:var(--paper,#ffedac);box-shadow:0 8px 18px #563b2324}.note{position:relative;min-height:195px;text-align:left;display:block;border:0;border-radius:2px;padding:35px 24px 22px}.note::before{content:'';position:absolute;width:65px;height:19px;background:#cda87a63;top:-7px;left:calc(50% - 32px);transform:rotate(-4deg)}.hand{font:clamp(22px,4vw,32px)/1.65 'LXGW WenKai TC',KaiTi,serif;white-space:pre-wrap;overflow-wrap:anywhere}.note .hand{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}small{display:block;margin-top:12px;color:#554438;overflow-wrap:anywhere}dialog{width:min(94vw,590px);max-height:92dvh;border:0;border-radius:12px;padding:20px;background:#faf5eb;color:inherit}dialog::backdrop{background:#2f241bb0}.book{position:relative;perspective:900px;margin:16px 0;touch-action:pan-y}.sheet{min-height:270px;padding:26px;display:grid;align-content:center;transform-style:preserve-3d;overflow-wrap:anywhere}.turn{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;pointer-events:none;background-image:linear-gradient(90deg,#0002,transparent 24%,#0001);will-change:transform}.turn.back{transform-origin:right center}form{display:grid;gap:10px}label{display:grid;gap:5px}textarea{min-height:115px;resize:vertical}canvas{display:block;max-width:100%;height:auto;touch-action:none}canvas[hidden]{display:none}.photo{display:flex;gap:8px;flex-wrap:wrap}#status{font-size:14px;min-height:1em}#count{color:#6e5c4d}
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#302820;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(22px,5vw,66px)}header,.tools,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font:clamp(52px,10vw,100px)/1.12 'LXGW WenKai TC',serif}header p{color:#6e5c4d;margin-top:8px}.tools{margin:36px 0 20px}input,textarea,button{font:inherit;color:inherit}button,input,textarea{border:1px solid #c9b9a6;border-radius:9px;padding:10px 14px;background:#fffaf2}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.primary{background:#704632;color:white;border-color:#704632}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.note,.sheet{background:var(--paper,#ffedac);box-shadow:0 8px 18px #563b2324}.note{position:relative;min-height:195px;text-align:left;display:block;border:0;border-radius:2px;padding:35px 24px 22px}.note::before{content:'';position:absolute;width:65px;height:19px;background:#cda87a63;top:-7px;left:calc(50% - 32px);transform:rotate(-4deg)}.hand{font:clamp(22px,4vw,32px)/1.65 'LXGW WenKai TC',KaiTi,serif;white-space:pre-wrap;overflow-wrap:anywhere}.note .hand{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}small{display:block;margin-top:12px;color:#554438;overflow-wrap:anywhere}dialog{width:min(94vw,590px);max-height:92dvh;border:0;border-radius:12px;padding:20px;background:#faf5eb;color:inherit}dialog::backdrop{background:#2f241bb0}.book{position:relative;perspective:900px;margin:16px 0;touch-action:pan-y}.sheet{min-height:270px;padding:26px;display:grid;align-content:center;transform-style:preserve-3d;overflow-wrap:anywhere}.turn{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;pointer-events:none;background-image:linear-gradient(90deg,#0002,transparent 24%,#0001);will-change:transform}.turn.back{transform-origin:right center}form{display:grid;gap:10px}label{display:grid;gap:5px}textarea{min-height:115px;resize:vertical}canvas{display:block;max-width:100%;height:auto;touch-action:none}canvas[hidden]{display:none}#preview{object-fit:contain;cursor:crosshair;user-select:none;-webkit-touch-callout:none}#cropHelp{font-size:14px;color:#554438}.photo{display:flex;gap:8px;flex-wrap:wrap}#status{font-size:14px;min-height:1em}#count{color:#6e5c4d}
 </style>
 <main>
 <header><div><h1>拾句</h1><p>把想留下的句子，貼在這裡。</p></div><button class="primary" id="add">＋ 新增語錄</button></header>
@@ -19,9 +19,10 @@
 </dialog>
 <dialog id="editor"><form id="form">
 <div class="actions"><h2 id="editorTitle">新增語錄</h2><button type="button" id="cancel">取消</button></div>
-<div class="photo"><button type="button" id="take">拍照</button><button type="button" id="pick">選相片</button><button type="button" id="recognize" hidden>辨識文字</button></div>
+<div class="photo"><button type="button" id="take">拍照</button><button type="button" id="pick">選相片</button><button type="button" id="recognize" hidden disabled>辨識框選文字</button></div>
 <input id="camera" type="file" hidden accept="image/*" capture="environment"><input id="photo" type="file" hidden accept="image/*">
-<canvas id="preview" hidden></canvas><p id="status" role="status"></p>
+<p id="cropHelp" hidden>用手指從段落的一角拖到對角。放開後可重畫，再按「辨識框選文字」。</p>
+<canvas id="preview" aria-label="拖曳框選要辨識的段落" hidden></canvas><p id="status" role="status"></p>
 <label>語錄<textarea id="quote" required></textarea></label>
 <label>作者<input id="author"></label><label>出處<input id="source"></label>
 <label>標籤（用逗號分隔）<input id="tags"></label><label>我的感想<textarea id="thought"></textarea></label>
@@ -164,17 +165,17 @@ byId('backup').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 const canvas = byId('preview'), status = byId('status'), recognize = byId('recognize');
-const original = document.createElement('canvas');
-let crop, anchor, photoJob=0, editorSession=0;
+const cropHelp = byId('cropHelp');
+let photoImage, crop, drag, photoJob=0, editorSession=0;
 function openEditor(n) {
   editing = n;
   editorSession++;
   byId('editorTitle').textContent = n ? '編輯語錄' : '新增語錄';
   fields.forEach(key => { byId(key).value = n?.[key] || ''; });
-  canvas.hidden = recognize.hidden = true;
-  recognize.disabled = false;
+  canvas.hidden = recognize.hidden = cropHelp.hidden = true;
+  recognize.disabled = true;
   status.textContent = '';
-  crop = anchor = null;
+  crop = drag = photoImage = null;
   editor.showModal();
 }
 byId('add').onclick = () => openEditor(null);
@@ -199,32 +200,40 @@ byId('take').onclick = () => byId('camera').click();
 byId('pick').onclick = () => byId('photo').click();
 function drawCrop() {
   const ctx = canvas.getContext('2d');
-  ctx.drawImage(original,0,0);
+  ctx.drawImage(photoImage,0,0,canvas.width,canvas.height);
   if(!crop) return;
-  ctx.strokeStyle = '#ff6700';
-  ctx.lineWidth = Math.max(3,canvas.width/350);
-  ctx.strokeRect(crop.x,crop.y,crop.w,crop.h);
+  const {x,y,w,h} = crop;
+  ctx.fillStyle = '#20180e80';
+  ctx.fillRect(0,0,canvas.width,y);
+  ctx.fillRect(0,y+h,canvas.width,canvas.height-y-h);
+  ctx.fillRect(0,y,x,h);
+  ctx.fillRect(x+w,y,canvas.width-x-w,h);
+  ctx.strokeStyle = '#ff7800';
+  ctx.lineWidth = Math.max(2,canvas.width/180);
+  ctx.strokeRect(x,y,w,h);
 }
 for (const id of ['camera','photo']) byId(id).onchange = async event => {
   const file = event.target.files[0];
   event.target.value='';
   if(!file) return;
   const job = ++photoJob, session = editorSession;
-  recognize.hidden = canvas.hidden = true;
+  recognize.hidden = canvas.hidden = cropHelp.hidden = true;
+  recognize.disabled = true;
+  crop = drag = photoImage = null;
+  status.textContent = '讀取相片中…';
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
     if(job!==photoJob || session!==editorSession || !editor.open) return;
-    const scale = Math.min(1,2200/Math.max(image.width,image.height));
-    canvas.width = original.width = Math.max(1,Math.round(image.width*scale));
-    canvas.height = original.height = Math.max(1,Math.round(image.height*scale));
-    original.getContext('2d').drawImage(image,0,0,original.width,original.height);
-    crop = anchor = null;
+    photoImage = image;
+    const scale = Math.min(1,1200/image.naturalWidth,950/image.naturalHeight);
+    canvas.width = Math.max(1,Math.round(image.naturalWidth*scale));
+    canvas.height = Math.max(1,Math.round(image.naturalHeight*scale));
     drawCrop();
-    canvas.hidden = recognize.hidden = recognize.disabled = false;
-    status.textContent = '可拖曳框選段落，或直接辨識整張。';
+    canvas.hidden = recognize.hidden = cropHelp.hidden = false;
+    status.textContent = '';
   } catch {
     if(job===photoJob && session===editorSession) status.textContent = '無法讀取相片，請改用 JPG 或 PNG。';
   } finally { URL.revokeObjectURL(url); }
@@ -232,42 +241,68 @@ for (const id of ['camera','photo']) byId(id).onchange = async event => {
 function point(event) {
   const rect = canvas.getBoundingClientRect();
   return {
-    x:Math.round(Math.max(0,Math.min(canvas.width,(event.clientX-rect.left)*canvas.width/rect.width))),
-    y:Math.round(Math.max(0,Math.min(canvas.height,(event.clientY-rect.top)*canvas.height/rect.height)))
+    x:Math.max(0,Math.min(canvas.width,(event.clientX-rect.left)*canvas.width/rect.width)),
+    y:Math.max(0,Math.min(canvas.height,(event.clientY-rect.top)*canvas.height/rect.height))
   };
 }
 canvas.onpointerdown = event => {
-  anchor = point(event);
+  if(!event.isPrimary || event.button!==0 || !photoImage || drag || (crop && recognize.disabled)) return;
+  drag = {id:event.pointerId,start:point(event),previous:crop};
   crop = null;
+  recognize.disabled = true;
+  status.textContent = '';
   canvas.setPointerCapture(event.pointerId);
   drawCrop();
 };
-canvas.onpointermove = event => {
-  if(!anchor) return;
+function updateCrop(event) {
   const {x,y} = point(event);
-  crop = {x:Math.min(x,anchor.x),y:Math.min(y,anchor.y),w:Math.abs(x-anchor.x),h:Math.abs(y-anchor.y)};
+  const start = drag.start;
+  crop = {x:Math.min(x,start.x),y:Math.min(y,start.y),w:Math.abs(x-start.x),h:Math.abs(y-start.y)};
   drawCrop();
+}
+canvas.onpointermove = event => {
+  if(drag?.id===event.pointerId) updateCrop(event);
 };
-canvas.onpointerup = canvas.onpointercancel = () => {
-  anchor = null;
-  if(crop && (crop.w<8 || crop.h<8)) crop = null;
+function finishSelection(event,commit) {
+  if(drag?.id!==event.pointerId) return;
+  if(commit) updateCrop(event);
+  const rect = canvas.getBoundingClientRect();
+  const largeEnough = crop && crop.w*rect.width/canvas.width>=8 && crop.h*rect.height/canvas.height>=8;
+  if(!commit || !largeEnough) crop = drag.previous;
+  drag = null;
+  recognize.disabled = !crop;
+  status.textContent = crop ? '已框選段落，可開始辨識。' : '請拖曳框出要辨識的段落。';
   drawCrop();
-};
+}
+canvas.onpointerup = event => finishSelection(event,true);
+canvas.onpointercancel = canvas.onlostpointercapture = event => finishSelection(event,false);
 recognize.onclick = async () => {
+  if(!crop || !photoImage || drag || recognize.disabled) return;
   recognize.disabled = true;
   const job = photoJob, session = editorSession;
   const current = () => job===photoJob && session===editorSession && editor.open;
   status.textContent = '載入辨識引擎中…';
-  const area = crop || {x:0,y:0,w:original.width,h:original.height};
+  const image = photoImage;
+  const ratioX = image.naturalWidth/canvas.width, ratioY = image.naturalHeight/canvas.height;
+  const {x,y,w,h} = crop;
+  const width = w*ratioX, height = h*ratioY;
+  const scale = Math.min(2,2400/Math.max(width,height));
   const input = document.createElement('canvas');
-  input.width = area.w;
-  input.height = area.h;
-  input.getContext('2d').drawImage(original,area.x,area.y,area.w,area.h,0,0,area.w,area.h);
+  const padding = 16;
+  const outputWidth = Math.max(1,Math.round(width*scale));
+  const outputHeight = Math.max(1,Math.round(height*scale));
+  input.width = outputWidth+2*padding;
+  input.height = outputHeight+2*padding;
+  const ctx = input.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0,0,input.width,input.height);
+  ctx.drawImage(image,x*ratioX,y*ratioY,width,height,padding,padding,outputWidth,outputHeight);
   let worker;
   try {
-    worker = await Tesseract.createWorker('chi_tra+eng',1,{logger:info => {
+    worker = await Tesseract.createWorker(['chi_tra','eng'],1,{logger:info => {
       if(current() && info.status==='recognizing text') status.textContent = '辨識中 '+Math.round(info.progress*100)+'%';
     }});
+    await worker.setParameters({tessedit_pageseg_mode:'6'});
     const {data} = await worker.recognize(input);
     if(!current()) return;
     const detected = data.text.trim().replace(/(?<=\p{Script=Han}) +(?=\p{Script=Han})/gu,'');
